@@ -102,6 +102,8 @@ The debugger's memory panel shows the original values alongside their copies. Th
 | `first_number` | `first_copy` | 8 bytes | `0x7D` | 125 |
 | `second_number` | `second_copy` | 8 bytes | `0x08` | 8 |
 
+For `qword_copy`, select the quadword (`q`) display type in SASM's memory panel to see all 64 bits. The default doubleword (`d`) display shows only 32 bits. The `qword_copy` screenshot also shows the GDB command `x/gx &qword_copy`, which displays the full value in hexadecimal.
+
 ### Arithmetic instructions
 
 | Instruction | Purpose in the program |
