@@ -1,6 +1,7 @@
 # Assignment 1 — Numeric Data Inspector
 
 **Course:** Assembly programming
+
 **Architecture:** x86-64  
 **Assembler:** NASM  
 **IDE and debugger:** SASM
