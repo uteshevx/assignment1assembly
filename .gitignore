@@ -1,0 +1,12 @@
+# SASM and assembler-generated files
+*.o
+*.obj
+*.exe
+*.out
+*.asm~
+
+# Editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
