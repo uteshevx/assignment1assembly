@@ -1,13 +1,18 @@
+; Assembly-time constant; it does not reserve memory.
+MULTIPLIER equ 3
+
 section .data
+    ; Initialized values used by the program.
     byte_value   db 0x2A
     word_value   dw 0x1234
     dword_value  dd 0x12345678
     qword_value  dq 0x1122334455667788
-    first_number dq 125
+    first_number  dq 125
     second_number dq 8
     signed_number dq -37
-    MULTIPLIER equ 3
+
 section .bss
+    ; Space for copied values and arithmetic results.
     byte_copy       resq 1
     word_copy       resq 1
     dword_copy      resq 1
@@ -20,10 +25,11 @@ section .bss
     quotient_result resq 1
     remainder_result resq 1
     signed_result   resq 1
+
 section .text
     global main
+
 main:
-    
     ; Load the byte and word, adding zeroes to fill RAX.
     movzx rax, byte [byte_value]
     mov   [byte_copy], rax
