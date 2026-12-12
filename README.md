@@ -89,6 +89,19 @@ x86-64 stores the least significant byte at the lowest memory address. For `qwor
 
 The `MOV` instruction transfers data between operands of compatible sizes. `MOVZX` moves a smaller unsigned value into a larger register and fills the upper bits with zero. The program uses `MOVZX` for bytes and words. It loads a doubleword into `EAX`; in x86-64 mode, writing to `EAX` also clears the upper half of `RAX`. It loads a quadword directly into `RAX`. Each loaded value is then saved in a separate `.bss` variable.
 
+### Copied values inspected in SASM
+
+The debugger's memory panel shows the original values alongside their copies. The decimal and hexadecimal forms below represent the same stored bit patterns.
+
+| Original | Copy | Size | Hexadecimal | Decimal |
+|---|---|---:|---:|---:|
+| `byte_value` | `byte_copy` | 1 byte | `0x2A` | 42 |
+| `word_value` | `word_copy` | 2 bytes | `0x1234` | 4660 |
+| `dword_value` | `dword_copy` | 4 bytes | `0x12345678` | 305419896 |
+| `qword_value` | `qword_copy` | 8 bytes | `0x1122334455667788` | 1234605616436508552 |
+| `first_number` | `first_copy` | 8 bytes | `0x7D` | 125 |
+| `second_number` | `second_copy` | 8 bytes | `0x08` | 8 |
+
 ### Arithmetic instructions
 
 | Instruction | Purpose in the program |
