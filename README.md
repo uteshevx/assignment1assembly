@@ -7,14 +7,14 @@
 
 ## A. Project Overview
 
-This project is about basic x86-64 assembly programming with NASM. Numeric Data Inspector declares integers of different sizes , copies data between memory and registers , does arithmetic with assembly instructions , and saves results for inspection in SASM .
+This project introduces basic x86-64 assembly programming with NASM. Numeric Data Inspector declares integers of different sizes, copies data between memory and registers, performs arithmetic, and saves results for inspection in SASM.
 
 The program indicates:
 
 - Directives for byte, word, doubleword and quadword.
 - `MOV` and `MOVZX` data transfer.
-- Addition, Subtraction, Multiplication and Division.
-- Two's complement signed integer arithmetic.
+- Addition, subtraction, multiplication, and division.
+- Two's-complement signed integer arithmetic.
 - Examining memory values and registers in the debugger.
 
 ## B. Environment and Program Structure
@@ -27,11 +27,13 @@ The program indicates:
 | Syntax | NASM, Intel-style operand order |
 | Source file | `src/numeric_inspector.asm` |
 
-The source file is divided into three sections:
+The source file is organized into three sections:
 
-- `.data` stores initialized values and the `MULTIPLIER` constant.
+- `.data` stores initialized values.
 - `.bss` reserves memory for copied values and arithmetic results.
 - `.text` contains the program instructions. `global main` makes the entry point visible, and `main:` marks where execution starts.
+
+`MULTIPLIER equ 3` is an assembly-time constant. It does not occupy storage in `.data` or `.bss`.
 
 ## C. Data Representation
 
@@ -85,7 +87,7 @@ x86-64 stores the least significant byte at the lowest memory address. For `qwor
 
 ### Data transfer instructions
 
-The `MOV` instruction transfers data between suitable source and destination operands (of a defined size). `MOVZX` moves a small unsigned value into a bigger register, and fills the higher order bits with 0s. `MOVZX` is used by the program to move both bytes and words. Doublewords are placed into `EAX` (and in x86-64 mode setting the top half of RAX to 0). Quadwords are moved directly into `RAX`. Data is then saved in different .bss variables.
+The `MOV` instruction transfers data between operands of compatible sizes. `MOVZX` moves a smaller unsigned value into a larger register and fills the upper bits with zero. The program uses `MOVZX` for bytes and words. It loads a doubleword into `EAX`; in x86-64 mode, writing to `EAX` also clears the upper half of `RAX`. It loads a quadword directly into `RAX`. Each loaded value is then saved in a separate `.bss` variable.
 
 ### Arithmetic instructions
 
@@ -119,29 +121,29 @@ The memory panel shows the six arithmetic results. The register panel shows the 
 #### 1. Overall
 ![SASM debugger with arithmetic results](docs/screenshots/overall.png)
 
- #### 2. Successful Program Execution
+#### 2. Successful Program Execution
  
  ![launch](docs/screenshots/launch.png) 
  
- #### 3. Register
+#### 3. Register
 
  ![register](docs/screenshots/register.png) 
 
- #### 4. Memory values
+#### 4. Memory values
  
  ![results](docs/screenshots/results.png) 
  
  ![results 2](docs/screenshots/results2.png) 
 
- #### 5. Little-endian
+#### 5. Little-endian
  
  ![little endian](docs/screenshots/Little-endian.png)  
 
- #### 6. Signed result
+#### 6. Signed result
  
  ![signed result](docs/screenshots/signed_result.png) 
 
- #### 7. Qword-copy value
+#### 7. Qword-copy value
  
  ![qword copy](docs/screenshots/qword_copy.png)
 
