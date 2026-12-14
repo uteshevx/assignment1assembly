@@ -61,6 +61,7 @@ main:
     imul rax, qword [second_number]
     mov [product_result], rax
 
+    ; Clear RDX before unsigned division
     xor edx, edx
     mov rax, qword [first_number]
     mov r10, qword [second_number]
@@ -69,6 +70,7 @@ main:
     mov [quotient_result], rax
     mov [remainder_result], rdx
 
+    ; Add 8 to the signed value -37
     mov rax, qword [signed_number]
     add rax, qword [second_number]
     mov [signed_result], rax
