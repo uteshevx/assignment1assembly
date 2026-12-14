@@ -25,31 +25,38 @@ section .text
 global main
 
 main:
+    ; Load byte and word values, extending them to RAX.
     movzx rax, byte [byte_value]
     mov [byte_copy], rax
 
     movzx rax, word [word_value]
     mov [word_copy], rax
 
+    ; Loading into EAX also clears the upper half of RAX.
     mov eax, dword [dword_value]
     mov [dword_copy], rax
 
+    ; Copy the full 64-bit value.
     mov rax, qword [qword_value]
     mov [qword_copy], rax
 
+    ; Save copies
     mov rax, qword [first_number]
     mov [first_copy], rax
     mov r10, qword [second_number]
     mov [second_copy], r10
 
+    ; Addition
     mov rax, qword [first_number]
     add rax, qword [second_number]
     mov [sum_result], rax
 
+    ; Substraction
     mov rax, qword [first_number]
     sub rax, qword [second_number]
     mov [difference_result], rax
 
+    ; Multiplication
     mov rax, qword [first_number]
     imul rax, qword [second_number]
     mov [product_result], rax
@@ -58,6 +65,7 @@ main:
     mov rax, qword [first_number]
     mov r10, qword [second_number]
     div r10
+
     mov [quotient_result], rax
     mov [remainder_result], rdx
 
