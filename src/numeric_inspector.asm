@@ -6,7 +6,7 @@ section .data
     first_number dq 125
     second_number dq 8
     signed_number dq -37
-
+    MULTIPLIER equ 3
 section .bss
     byte_copy resq 1
     word_copy resq 1
