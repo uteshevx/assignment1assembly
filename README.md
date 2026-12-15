@@ -98,7 +98,7 @@ The `MOV` instruction transfers data between suitable source and destination ope
 | `XOR` | Clears `EDX` before division |
 | `DIV` | Divides the unsigned dividend by the second value |
 
-For 64-bit `DIV`, the dividend is held in `RDX:RAX`. The program clears `EDX`, loads 125 into `RAX`, and divides by 8. Afterward, `RAX` contains the quotient and `RDX` contains the remainder. The signed calculation adds 8 to -37 using the two's-complement representation already stored in memory.
+For 64-bit `DIV`, the dividend is held in `RDX:RAX`. The program clears EDX; in 64-bit mode, writing to EDX also clears the upper 32 bits of RDX. The DIV instruction then uses RDX:RAX as the dividend. Afterward, `RAX` contains the quotient and `RDX` contains the remainder. The signed calculation adds 8 to -37 using the two's-complement representation already stored in memory.
 
 ### Arithmetic results checked in SASM
 
